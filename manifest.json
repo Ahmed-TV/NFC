@@ -1,8 +1,12 @@
 {
   "name": "بنك الألعاب - Ahmed TV",
   "short_name": "Ahmed TV",
+  "description": "بنك الألعاب - 858 لعبة للأطفال من غير نت",
+  "id": "https://ahmed-tv.github.io/NFC/",
   "start_url": "https://ahmed-tv.github.io/NFC/",
+  "scope": "https://ahmed-tv.github.io/NFC/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#07031A",
   "theme_color": "#07031A",
   "icons": [
