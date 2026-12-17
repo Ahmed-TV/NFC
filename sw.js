@@ -1,6 +1,6 @@
 const SCOPE=new URL(self.registration.scope).pathname;
 const PREFIX="ahmed-tv"+SCOPE.replace(/[^a-z0-9]+/gi,"-");
-const CACHE=PREFIX+"v14";
+const CACHE=PREFIX+"v15";
 async function put(cache,url){
  try{
   const res=await fetch(url,{cache:"reload"});
@@ -104,6 +104,18 @@ self.addEventListener("fetch",e=>{
  if(e.request.method!=="GET")return;
  e.respondWith((async()=>{
   const cache=await caches.open(CACHE);
+  const u=new URL(e.request.url);
+  if(e.request.mode==="navigate"||u.pathname.endsWith("/index.html")){
+   try{
+    const res=await fetch(e.request,{cache:"no-store"});
+    if(res&&res.ok){cache.put(new URL("./index.html",self.registration.scope).href,res.clone()).catch(()=>{});}
+    return res;
+   }catch(_){
+    const index=await cache.match(new URL("./index.html",self.registration.scope).href,{ignoreSearch:true});
+    if(index)return index;
+    throw _;
+   }
+  }
   const hit=await cache.match(e.request,{ignoreSearch:true});
   if(hit)return hit;
   try{
