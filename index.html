@@ -33,7 +33,7 @@ async function downloadOneSite(frame,url){
   });
 }
 async function downloadAll(show){
-  if(dlRunning)return;
+  if(dlRunning){if(show!==false)document.getElementById('dlHelp').classList.add('show');return;}
   dlRunning=true;
   if(show!==false)document.getElementById('dlHelp').classList.add('show');
   keepScreenOn();
