@@ -40,7 +40,7 @@ async function downloadAll(show){
   keepScreenOn();
   var frames=document.querySelectorAll('iframe[data-src]');
   for(var i=0;i<DL_SITES.length;i++){
-    document.getElementById('dlMsg').innerHTML='بنزل '+DL_SITES[i][0]+'<br>موقع '+(i+1)+' من 6 ⏳<br>سيب الشاشة مفتوحة<br>على الواي فاي';
+    document.getElementById('dlMsg').innerHTML='بنزل '+DL_SITES[i][0]+'<br>موقع '+(i+1)+' من 7 ⏳<br>سيب الشاشة مفتوحة<br>على الواي فاي';
     keepScreenOn();
     if(frames[i]){await downloadOneSite(frames[i],DL_SITES[i][1]);}
   }
