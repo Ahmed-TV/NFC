@@ -1,6 +1,6 @@
 const SCOPE=new URL(self.registration.scope).pathname;
 const PREFIX="ahmed-tv"+SCOPE.replace(/[^a-z0-9]+/gi,"-");
-const CACHE=PREFIX+"v15";
+const CACHE=PREFIX+"v16";
 async function put(cache,url){
  try{
   const res=await fetch(url,{cache:"reload"});
