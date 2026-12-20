@@ -116,8 +116,20 @@ self.addEventListener("fetch",e=>{
     throw _;
    }
   }
-  const hit=await cache.match(e.request,{ignoreSearch:true});
-  if(hit)return hit;
+    const hit=await cache.match(e.request,{ignoreSearch:true});
+  if(hit){
+   const range=e.request.headers.get("range");
+   if(range){
+    const blob=await hit.clone().blob();
+    const m=/bytes=(\d+)-(\d*)/.exec(range);
+    if(m){
+     const start=+m[1];
+     const end=m[2]?Math.min(+m[2],blob.size-1):blob.size-1;
+     return new Response(blob.slice(start,end+1),{status:206,headers:{"Content-Type":hit.headers.get("Content-Type")||"audio/mpeg","Content-Range":"bytes "+start+"-"+end+"/"+blob.size,"Content-Length":String(end-start+1),"Accept-Ranges":"bytes"}});
+    }
+   }
+   return hit;
+  }
   try{
    const res=await fetch(e.request);
    if(res&&res.ok&&new URL(e.request.url).origin===self.location.origin){
