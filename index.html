@@ -22,13 +22,14 @@ async function downloadOneSite(frame,url){
         var reg0=await w.navigator.serviceWorker.getRegistration();
         var wasInstalling=!!(reg0&&(reg0.installing||reg0.waiting));
         var reg=await w.navigator.serviceWorker.ready;
-        if(wasInstalling){finish();return;}
+        
         var worker=reg.active||reg.waiting||reg.installing;
         if(!worker){finish();return;}
         w.navigator.serviceWorker.addEventListener("message",function(ev){
           if(ev.data&&ev.data.type==="DOWNLOAD_DONE"){finish();}
         });
         worker.postMessage({type:"DOWNLOAD_ALL"});
+        if(url.indexOf("Ahmed-Studio")>-1){setTimeout(finish,20000);}
       }catch(e){ /* لو معرفناش نكلم الموقع، هنستنى الوقت الاحتياطي */ }
     };
     frame.src=url;
@@ -46,7 +47,7 @@ async function downloadAll(show){
     if(frames[i]){await downloadOneSite(frames[i],DL_SITES[i][1]);}
   }
   document.getElementById('dlMsg').innerHTML='خلصنا الـ 8 مواقع! 🎉🎮<br>يلا العب من غير نت!';
-  localStorage.setItem('ahmedDl','v17');
+  localStorage.setItem('ahmedDl','v18');
   dlRunning=false;
 }
 if(navigator.onLine&&localStorage.getItem('ahmedDl')!=='v17'){window.addEventListener('load',function(){setTimeout(function(){downloadAll(false);},1500);});}
